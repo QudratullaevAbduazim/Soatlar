@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.name }} Details</title>
+    <style>
+        /* Global Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8, #e0e7ef);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #1a73e8;
+            color: #fff;
+            text-align: center;
+            padding: 25px 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        header a.button {
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: #fff;
+            color: #1a73e8;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        header a.button:hover {
+            background-color: #1a73e8;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+        }
+
+        .detail-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+
+        .detail-card p {
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .detail-card strong {
+            color: #1a73e8;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .info {
+            font-size: 1rem;
+            color: #555;
+        }
+
+    </style>
+</head>
+<body>
+<header>
+    <h1>{{ product.name }}</h1>
+    <a class="button" href="{% url 'category' product.category.pk %}">Back to Category</a>
+</header>
+
+<main>
+    <div class="detail-card">
+        <p class="price"><strong>Price:</strong> ${{ product.price }}</p>
+        <p class="description"><strong>Description:</strong> {{ product.desc }}</p>
+        <p class="info"><strong>Color:</strong> {{ product.color }}</p>
+        <p class="info"><strong>Country:</strong> {{ product.country }}</p>
+    </div>
+</main>
+</body>
+</html>

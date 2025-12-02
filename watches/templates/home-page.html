@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - Categories</title>
+    <style>
+        * { box-sizing: border-box; margin:0; padding:0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7fa;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: #fff;
+            text-align: center;
+            padding: 50px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: 3rem;
+            letter-spacing: 1px;
+        }
+
+        .category-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 50px 20px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            width: 260px;
+            text-align: center;
+            padding: 30px 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+            transform: skewX(-25deg);
+            transition: left 0.5s;
+        }
+
+        .category-card:hover::before {
+            left: 125%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+
+        .category-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #2575fc;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        a.button {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 8px;
+            background-color: #2575fc;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        a.button:hover {
+            background-color: #1a5ed0;
+            transform: scale(1.05);
+        }
+
+        @media(max-width:768px){
+            .category-card { width: 80%; }
+        }
+
+        footer {
+            background-color: #1a73e8;
+            color: #fff;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin: 5px 0;
+            font-size: 1rem;
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+<header>
+    <h1>Assalomu alaykum xush kelibsiz bizning dokonimizga</h1>
+</header>
+
+<main>
+    <div class="category-container">
+        {% for category in categories %}
+        <div class="category-card">
+            <h2>{{ category.name }}</h2>
+            <a class="button" href="{% url 'category' category.pk %}">Maxsulotlarni korish</a>
+        </div>
+        {% empty %}
+            <p>No categories found.</p>
+        {% endfor %}
+    </div>
+</main>
+
+<footer>
+    <p>Contact us: +998 33 097 10 20</p>
+    <p>
+        Follow us:
+        <a href="https://instagram.com/_qudratullaev" target="_blank">Instagram</a> |
+        <a href="https://t.me/Qudratullayeev" target="_blank">Telegram</a> 
+    </p>
+</footer>
+
+</body>
+</html>
